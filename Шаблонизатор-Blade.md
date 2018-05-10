@@ -13,7 +13,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Laravel') }}</title>
+    <title>{{ config('app.name', 'Laravel') }} - @yield('title')</title>
 
     <!-- Scripts -->
     <script src="{{ asset('js/app.js') }}" defer></script>
@@ -30,6 +30,11 @@
     <div id="app" class="container-fluid">
         <div class="row">
             <div class="col-md">
+                @section('sidebar')
+                    Основная боковая панель
+                @show
+            </div>
+            <div class="col-md">
                 @yield('content')
             </div>
         </div>
@@ -44,13 +49,55 @@
 ```
 ## Внедрение содержимого в секцию макета
 ```blade
+@section('title', 'Page Title')
+```
+```blade
+@section('sidebar')
+    @parent
+
+    <p>Это дополнение к основной боковой панели</p>
+@endsection
+```
+```blade
 @section('content')
 
-    <!-- Содержимое шаблона -->
+    <p>Содержимое</p>
 
 @endsection
 ```
 ## Компоненты и слоты
+### Определение компонента
+> Хранится в /resources/views/components/alert.blade.php
+```blade
+<div class="alert alert-danger">
+  {{ $slot }}
+</div>
+```
+### Использование компонента
+```blade
+@component('components.alert')
+    <strong>Внимание!</strong> Ошибка выполнения!
+@endcomponent
+```
+### Определение компонента с несколькими слотами
+> Хранится в /resources/views/components/warning.blade.php
+```blade
+<div class="alert alert-warning">
+  <h4 class="alert-heading">{{ $title }}</h4>
+
+  {{ $slot }}
+</div>
+```
+### Использование компонента с несколькими слотами
+```blade
+@component('components.warning')
+    @slot('title')
+        Внимание!
+    @endslot
+
+    Недостаточно прав для доступа к ресурсу!
+@endcomponent
+```
 ## Отображение данных
 ## Включение подшаблонов
 ## Использование представления для коллекций
