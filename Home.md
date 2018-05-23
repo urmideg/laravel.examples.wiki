@@ -5,3 +5,9 @@
   * [Bootstrap 4](https://github.com/urmideg/laravel.examples/wiki/Bootstrap-4)
   * [Шаблонизатор Blade](https://github.com/urmideg/laravel.examples/wiki/%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%82%D0%BE%D1%80-Blade)
 * [Контроллеры](https://github.com/urmideg/laravel.examples/wiki/%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80%D1%8B)
+* Базы данных
+  * Основы работы с базами данных
+  * Миграции
+  * Загрузки начальных данных
+* Eloquent ORM
+  
