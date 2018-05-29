@@ -10,6 +10,7 @@ php artisan make:factory PostFactory
 php artisan make:factory PostFactory --model=Post
 ```
 ### Определение фабрики
+>[Faker](https://github.com/fzaninotto/Faker) - это библиотека с открытым исходным кодом, созданная Франсуа Занинотто, которая генерирует данные искусственного наполнителя для приложения и его потребностей в тестировании.
 ```php
 use Faker\Generator as Faker;
 
